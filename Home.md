@@ -6,8 +6,6 @@ handled elevation smoothing and statistics like gain and loss. Lately, I've
 been interested in keeping my work in more self-contained modules with lighter
 dependencies, so I split it out.
 
----
-
 ## Introduction
 
 Determining one's elevation on Earth's surface has become a lot easier thanks
