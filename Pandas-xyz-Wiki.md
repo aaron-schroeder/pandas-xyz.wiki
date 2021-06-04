@@ -4,7 +4,9 @@ This project originated as the part of my
 [spatialfriend package](https://github.com/aaron-schroeder/spatialfriend) that
 handled elevation smoothing and statistics like gain and loss. Lately, I've 
 been interested in keeping my work in more self-contained modules with lighter
-dependencies, so I split it out.
+dependencies. I also wanted to integrate the algorithms more closely with pandas
+data structures like [DataFrame](https://pandas.pydata.org/pandas-docs/stable/user_guide/dsintro.html#dataframe). 
+So I started from scratch with a new package!
 
 ## Introduction
 
@@ -18,23 +20,18 @@ inaccurate GPS data can yield totally unreasonable elevation profiles and path
 slopes, documenting work or elevation gain that the runner did not actually do.
 The same can be said for a perfectly accurate GPS trace on an inaccurate DEM.
 
-<!--The goal of this project is to take GPS data of all resolutions, and return
-geospatial data and calculations that actually match the athlete's experience.-->
 The goal of this project is to wrangle messy or unreasonable elevation data, and
 return stats and time series that actually match the athlete's experience.
-No more unreasonably steep slopes or noisy data in your elevation profile 
-making running power calculations meaningless (if you are into that kind of 
-thing). No more wondering if those elevation measurements you read on GPS device
-or barometric altimeter are accurate. No more apples to oranges data comparisons
-because of differences between devices or datasets.
-
-<!-- This applies to py-distance, not this one: -->
-<!-- No more adding to your workout's distance because your GPS was drifting around while you were 
-waiting at a stoplight. -->
-
-<!-- This package is all about being able to hit record on that device, head
-out for your run/hike/bike ride, and forget about it. Bring that messy
-activity file and we will process the data once it is all done. -->
+Some of the data-related problems I'm trying to solve are:
+ - Unreasonably steep slopes or noisy data in your elevation profile 
+   making running power calculations meaningless (if you are into that kind of 
+   thing). 
+ - Wondering if those elevation gain stats you read on your GPS device or 
+   barometric altimeter are accurate. No more 
+ - Artificially adding distance to your workout because your GPS was drifting
+   around while you were waiting at a stoplight.
+ - Apples-to-oranges data comparisons because of differences between 
+   devices or datasets.
 
 ## The Elevation Smoothing Algorithm
 
